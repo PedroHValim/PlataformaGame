@@ -16,15 +16,18 @@ public class ScriptPlayer : MonoBehaviour
     private Rigidbody2D rb;
     private float movimento;
     private bool estaNoChao;
+    private Animator animator;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
     {
         movimento = Input.GetAxis("Horizontal");
+        animator.SetFloat("velocidadeX", rb.linearVelocity.x);
 
         // Verifica se está no chão
         estaNoChao = Physics2D.OverlapCircle(groundCheck.position, raioCheck, layerChao);
