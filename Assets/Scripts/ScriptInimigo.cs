@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class ScriptInimigo : MonoBehaviour
 {
@@ -23,6 +24,13 @@ public class ScriptInimigo : MonoBehaviour
         timerTiro = intervalotiro;
     }
 
+    void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            other.gameObject.GetComponent<ScriptPlayer>().TomarDano();
+        }
+    }
     void Update()
     {
         Mover();
@@ -59,12 +67,24 @@ public class ScriptInimigo : MonoBehaviour
 
     void Atirar()
     {
-        if (prefabTiro != null)
-        {
-            GameObject tiro = Instantiate(prefabTiro, 
-                transform.position, Quaternion.identity);
-            tiro.GetComponent<Rigidbody2D>().linearVelocity = 
-                new Vector2(movendoDireita ? velocidadeTiro : -velocidadeTiro, 0);
-        }
+        GameObject tiro = Instantiate(prefabTiro, transform.position, Quaternion.identity);
+        tiro.GetComponent<Rigidbody2D>().linearVelocity = 
+            new Vector2(movendoDireita ? velocidadeTiro : -velocidadeTiro, 0);
+        
+        // ignora colisão entre o tiro e o próprio inimigo
+        Physics2D.IgnoreCollision(tiro.GetComponent<Collider2D>(), 
+            GetComponent<Collider2D>());  
+    }
+
+    public void TomarDano()
+    {
+        StartCoroutine(MorrerAnimacao());
+    }
+
+    IEnumerator MorrerAnimacao()
+    {
+        GetComponent<SpriteRenderer>().color = Color.red;
+        yield return new WaitForSeconds(0.5f);
+        Destroy(gameObject);
     }
 }

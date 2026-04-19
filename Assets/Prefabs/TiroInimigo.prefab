@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 589361014279981405}
   - component: {fileID: 3287902154544570880}
   - component: {fileID: 1130513009778824861}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TiroInimigo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -169,3 +169,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb42c85ffdb0b8e49a74d703bebad600, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  tiroDoInimigo: 1

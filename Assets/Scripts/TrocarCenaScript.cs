@@ -13,4 +13,10 @@ public class TrocaCena : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+    public void VoltarMenu()
+    {
+        Time.timeScale = 1f; // retoma o tempo
+        SceneManager.LoadScene("SampleScene");
+    }
 }

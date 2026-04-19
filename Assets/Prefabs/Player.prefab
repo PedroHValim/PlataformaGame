@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 596710803909370352}
   - component: {fileID: 6643511657296419645}
   - component: {fileID: 3488578402583922559}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -115,7 +115,7 @@ Rigidbody2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -182,8 +182,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScriptPlayer
   velocidade: 5
-  forcaPulo: 10
+  forcaPulo: 12
   groundCheck: {fileID: 87873266809871212}
+  vida: 3
+  prefabTiro: {fileID: 116380881134837008, guid: 280853345bef5994aa69f9324da707b0, type: 3}
+  velocidadeTiro: 8
+  intervaloTiro: 0.5
+  coracoes: []
   raioCheck: 0.2
   layerChao:
     serializedVersion: 2
@@ -219,7 +224,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 87873266809871212}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}

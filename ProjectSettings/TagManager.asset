@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Inimigo
+  - Chao
+  - Chefao
   layers:
   - Default
   - TransparentFX
@@ -11,10 +14,10 @@ TagManager:
   - Chao
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - TiroInimigo
+  - TiroPlayer
+  - PlataformaSubir
+  - Player
   - 
   - 
   - 
